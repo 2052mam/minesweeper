@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0e1a">
+    <title>Minesweeper — Modern Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="title-wrap">
+                <div class="logo-icon">💣</div>
+                <h1 class="game-title">MINESWEEPER</h1>
+                <span class="title-badge">PRO</span>
+            </div>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="stat-card mines-stat">
+                <div class="stat-icon">💣</div>
+                <div class="stat-info">
+                    <span class="stat-label">Mines</span>
+                    <span class="stat-value" id="mineCount">00</span>
+                </div>
+            </div>
+
+            <div class="difficulty-selector">
+                <button class="diff-btn active" data-diff="easy">
+                    <span class="diff-icon">😊</span>
+                    <span class="diff-text">Easy</span>
+                </button>
+                <button class="diff-btn" data-diff="medium">
+                    <span class="diff-icon">😎</span>
+                    <span class="diff-text">Medium</span>
+                </button>
+                <button class="diff-btn" data-diff="hard">
+                    <span class="diff-icon">🔥</span>
+                    <span class="diff-text">Hard</span>
+                </button>
+            </div>
+
+            <div class="stat-card timer-stat">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-info">
+                    <span class="stat-label">Time</span>
+                    <span class="stat-value" id="timer">000</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Face Button -->
+        <div class="face-container">
+            <button id="faceBtn" class="face-btn">
+                <span id="faceEmoji">🙂</span>
+            </button>
+        </div>
+
+        <!-- Game Board -->
+        <div class="board-wrapper">
+            <div class="board-glow"></div>
+
+            <div class="zoom-controls">
+                <button class="zoom-btn" id="zoomInBtn" title="Zoom In">➕</button>
+                <button class="zoom-btn" id="zoomResetBtn" title="Fit to Screen">⊙</button>
+                <button class="zoom-btn" id="zoomOutBtn" title="Zoom Out">➖</button>
+            </div>
+
+            <div class="board-viewport" id="boardViewport">
+                <div id="gameBoard" class="game-board"></div>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="pulse-dot"></span>
+                <span id="gameStatus">Click any cell to start!</span>
+            </div>
+        </div>
+
+        <!-- Instructions (desktop only) -->
+        <div class="instructions">
+            <div class="instruction-item"><kbd>Left Click</kbd> Reveal cell</div>
+            <div class="instruction-item"><kbd>Right Click</kbd> Flag / Unflag</div>
+            <div class="instruction-item"><kbd>Double Click</kbd> Chord reveal</div>
+        </div>
+    </div>
+
+    <!-- Mobile hint -->
+    <div class="mobile-hint" id="mobileHint">
+        📱 Pinch to zoom · Drag to pan · Long-press to flag
+    </div>
+
+    <!-- Win Modal -->
+    <div id="winModal" class="modal-overlay">
+        <div class="modal win-modal">
+            <div class="confetti-container" id="confettiContainer"></div>
+            <div class="modal-icon">🏆</div>
+            <h2>Victory!</h2>
+            <p>You cleared the field in <span id="winTime">0</span> seconds!</p>
+            <button class="modal-btn" onclick="closeModal('winModal')">Play Again</button>
+        </div>
+    </div>
+
+    <!-- Lose Modal -->
+    <div id="loseModal" class="modal-overlay">
+        <div class="modal lose-modal">
+            <div class="modal-icon shake">💥</div>
+            <h2>Boom!</h2>
+            <p>You hit a mine. Better luck next time!</p>
+            <button class="modal-btn" onclick="closeModal('loseModal')">Try Again</button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loader">
+            <div class="loader-cell"></div>
+            <div class="loader-cell"></div>
+            <div class="loader-cell"></div>
+            <div class="loader-cell"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
